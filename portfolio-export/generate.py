@@ -218,6 +218,9 @@ def discover_media(folder: Path) -> list[str]:
         if path.is_file()
         and path.suffix.lower() in IMAGE_EXTENSIONS | {".txt"}
         and path.stem.lower() not in metadata_stems | {"icon"}
+        # web-only video embeds have nothing to show in print
+        and not (path.suffix.lower() == ".txt"
+                 and "<iframe" in path.read_text(encoding="utf-8", errors="ignore"))
     ]
     return [path.name for path in sorted(media, key=sort_key)]
 

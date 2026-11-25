@@ -249,6 +249,12 @@ def media_html_tag(src, alt_text="Project media"):
         content = read_file(full_path)
         if content.startswith('http'):
             return f'<div class="project-media-item"><a href="{content}" target="_blank" rel="noopener noreferrer">View Website</a></div>'
+        elif '<iframe' in content:
+            # embed in the gallery; any text before the iframe becomes its caption
+            caption, embed = content.split('<iframe', 1)
+            caption = caption.strip()
+            caption_html = f'<figcaption class="project-embed-caption">{escape(caption)}</figcaption>' if caption else ''
+            return f'<figure class="project-media-item project-embed">{caption_html}<div class="project-embed-frame"><iframe{embed}</div></figure>'
         else:
             return f'<div class="project-media-item"><pre>{content}</pre></div>'  # display as text
     else:
