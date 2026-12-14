@@ -1,0 +1,19 @@
+## Install
+1. Install FFmpeg once in Terminal: `brew install ffmpeg`
+2. Download the zip, unzip it and put the `.py` script into `/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Comp/`
+3. Restart DaVinci Resolve.
+
+## Use
+Open your timeline, then run Workspace → Scripts → Comp → VoiceCutter_FriendlyStats.
+
+The timeline must contain exactly one linked video/audio track pair, no empty extra tracks and no Compound Clips. Several normal clips are fine.
+
+## Settings
+- Threshold: audio quieter than this counts as silence.
+- Min Silence: silence must last at least this long before it is removed from VOICE.
+- Padding: keeps a little audio and video around the speech so cuts are not too tight.
+
+Good start: `-25, 0.30, 0.12`
+
+## Needs
+macOS, DaVinci Resolve, [Homebrew](https://brew.sh) for FFmpeg.

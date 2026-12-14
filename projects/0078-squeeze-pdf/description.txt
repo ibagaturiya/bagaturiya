@@ -1,1 +1,1 @@
-Windows app that squeezes big PDFs small with drag and drop, e.g. 150 MB to 4 MB. Lines and text stay sharp, only images get smaller. Free download.
+Windows app that squeezes big PDFs small with drag and drop, e.g. 150 MB to 4 MB. Lines and text stay sharp, only images get smaller.

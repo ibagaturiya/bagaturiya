@@ -1,0 +1,17 @@
+## Install
+1. Download the zip and unzip it.
+2. Double-click `whisper transcribe.workflow` to install the Quick Action.
+
+## Use
+1. Select one or more audio or video files in Finder.
+2. Right-click → Quick Actions → whisper transcribe.
+3. Choose transcribe or translate, the language (e.g. German or `de`) and an optional context prompt.
+4. Watch the progress in Terminal. Each transcript is saved next to its file as `name_transcribed_<time>.txt`.
+
+## Good to know
+- Everything runs on your Mac. Nothing is uploaded.
+- whisper-cpp and FFmpeg are installed through Homebrew the first time if they are missing.
+- The first run downloads the large-v3-turbo model (about 1.6 GB).
+
+## Needs
+macOS and [Homebrew](https://brew.sh).

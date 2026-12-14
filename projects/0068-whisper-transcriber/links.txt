@@ -1,0 +1,2 @@
+Download | https://github.com/ibagaturiya/automator_local_videotranscribe/raw/main/whisper%20transcribe.workflow.zip
+GitHub | https://github.com/ibagaturiya/automator_local_videotranscribe

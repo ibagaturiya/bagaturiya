@@ -1,0 +1,2 @@
+Download for Windows | https://github.com/ibagaturiya/squeeze-pdf/releases/download/v1.4/Squeeze.v1.4.zip
+GitHub | https://github.com/ibagaturiya/squeeze-pdf

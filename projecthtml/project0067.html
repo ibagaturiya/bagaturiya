@@ -6,7 +6,6 @@
     <title>0067 – _voicecutter</title>
     <link rel="icon" href="../assets/favicon/favicon.png" type="image/png" />
     <link rel="stylesheet" href="../assets/css/project.css" />
-  <meta http-equiv="refresh" content="0; url=https://github.com/ibagaturiya/VoiceCutter" />
   </head>
   <body>
     <a href="../index.html" class="project-number-fixed" aria-label="Back to all projects">0067</a>
@@ -15,11 +14,12 @@
       <div class="project-header-overlay">
         <h1 class="project-title">_voicecutter</h1>
         <p class="project-desc">DaVinci Resolve script for macOS that separates speech into a VOICE track and everything else into a NON-VOICE track.</p>
+        <div class="project-links"><a class="project-link project-link--main" href="https://github.com/ibagaturiya/VoiceCutter/archive/refs/heads/main.zip">Download</a><a class="project-link" href="https://github.com/ibagaturiya/VoiceCutter" target="_blank" rel="noopener noreferrer">GitHub</a></div>
       </div>
     </header>
-    <p class="project-redirect-notice">Redirecting to <a href="https://github.com/ibagaturiya/VoiceCutter">https://github.com/ibagaturiya/VoiceCutter</a>…</p>
     <hr />
     <main class="project-main">
+      <section class="project-howto" aria-label="How to use"><h2>Install</h2><ol><li>Install FFmpeg once in Terminal: <code>brew install ffmpeg</code></li><li>Download the zip, unzip it and put the <code>.py</code> script into <code>/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Scripts/Comp/</code></li><li>Restart DaVinci Resolve.</li></ol><h2>Use</h2><p>Open your timeline, then run Workspace → Scripts → Comp → VoiceCutter_FriendlyStats.</p><p>The timeline must contain exactly one linked video/audio track pair, no empty extra tracks and no Compound Clips. Several normal clips are fine.</p><h2>Settings</h2><ul><li>Threshold: audio quieter than this counts as silence.</li><li>Min Silence: silence must last at least this long before it is removed from VOICE.</li><li>Padding: keeps a little audio and video around the speech so cuts are not too tight.</li></ul><p>Good start: <code>-25, 0.30, 0.12</code></p><h2>Needs</h2><p>macOS, DaVinci Resolve, <a href="https://brew.sh" target="_blank" rel="noopener noreferrer">Homebrew</a> for FFmpeg.</p></section>
       <section class="project-right" aria-label="Project gallery"></section>
     </main>
     <nav class="project-nav" aria-label="Project navigation"><a class="nav-btn" href="project0068.html" aria-label="Previous project"><svg viewBox="0 0 60 60" width="80" height="80" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><polyline points="40,10 20,30 40,50" fill="none" stroke="#bbb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-btn" href="../index.html" aria-label="Back to all projects"><svg viewBox="0 0 60 60" width="80" height="80" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><polyline points="10,40 30,20 50,40" fill="none" stroke="#bbb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="nav-btn" href="project0059.html" aria-label="Next project"><svg viewBox="0 0 60 60" width="80" height="80" style="overflow:visible;" xmlns="http://www.w3.org/2000/svg"><polyline points="20,10 40,30 20,50" fill="none" stroke="#bbb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg></a></nav> <div class="also-like-section">

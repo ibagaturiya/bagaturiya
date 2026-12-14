@@ -1,0 +1,13 @@
+## Install
+1. Download the zip and unzip it.
+2. Double-click `Squeeze.exe` once. The Squeeze icon is now on your desktop.
+
+If Windows warns you: "More info" → "Run anyway".
+
+## Use
+1. Drag PDFs or whole folders onto the Squeeze icon (or copy them and click the icon).
+2. Type the size you want (5 MB suggested) and press Enter.
+3. Every file gets its own `name_small.pdf` next to the original. The original is never touched.
+
+## Needs
+Windows 10 or 11. Nothing else to install: [Ghostscript](https://www.ghostscript.com) (GNU AGPL v3) comes inside the zip.

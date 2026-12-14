@@ -513,6 +513,67 @@ def generate_about_html(project_folder):
         template = template.replace(placeholder, value)
     return template
 
+def inline_text_html(text):
+    """Escape text; `backticks` become <code>, [label](url) becomes a link."""
+    parts = re.split(r'(`[^`]+`|\[[^\]]+\]\(https?://[^)\s]+\))', text)
+    out = []
+    for part in parts:
+        if part.startswith('`') and part.endswith('`') and len(part) > 1:
+            out.append(f'<code>{escape(part[1:-1])}</code>')
+        elif part.startswith('['):
+            m = re.fullmatch(r'\[([^\]]+)\]\((https?://[^)\s]+)\)', part)
+            out.append(f'<a href="{escape(m.group(2), quote=True)}" target="_blank" rel="noopener noreferrer">{escape(m.group(1))}</a>')
+        else:
+            out.append(escape(part))
+    return "".join(out)
+
+
+def links_html(folder):
+    """links.txt: one 'Label | https://url' per line; the first is the main button."""
+    content = read_file(safe_join(folder, "links.txt"))
+    buttons = []
+    for line in content.splitlines():
+        if "|" not in line:
+            continue
+        label, url = (part.strip() for part in line.split("|", 1))
+        if not label or not url.startswith(("http://", "https://")):
+            continue
+        # the main button (a download) stays in this tab; the rest open a new one
+        cls, target = ("project-link project-link--main", "") if not buttons else (
+            "project-link", ' target="_blank" rel="noopener noreferrer"')
+        buttons.append(f'<a class="{cls}" href="{escape(url, quote=True)}"{target}>{escape(label)}</a>')
+    return f'<div class="project-links">{"".join(buttons)}</div>' if buttons else ""
+
+
+def howto_html(folder):
+    """howto.txt: '## Heading', '1. step', '- point' and plain paragraphs, blank line between blocks."""
+    content = read_file(safe_join(folder, "howto.txt"))
+    if not content:
+        return ""
+    blocks = []
+    for block in re.split(r'\n\s*\n', content):
+        lines = [line.strip() for line in block.strip().splitlines() if line.strip()]
+        while lines:
+            line = lines[0]
+            if line.startswith("## "):
+                blocks.append(f'<h2>{inline_text_html(line[3:])}</h2>')
+                lines.pop(0)
+            elif re.match(r'^\d+\.\s', line) or line.startswith("- "):
+                ordered = bool(re.match(r'^\d+\.\s', line))
+                pattern = r'^\d+\.\s+' if ordered else r'^-\s+'
+                items = []
+                while lines and re.match(pattern, lines[0]):
+                    items.append(f'<li>{inline_text_html(re.sub(pattern, "", lines.pop(0)))}</li>')
+                tag = "ol" if ordered else "ul"
+                blocks.append(f'<{tag}>{"".join(items)}</{tag}>')
+            else:
+                para = []
+                while lines and not lines[0].startswith("## ") and not re.match(r'^(\d+\.|-)\s', lines[0]):
+                    para.append(inline_text_html(lines.pop(0)))
+                blocks.append(f'<p>{"<br />".join(para)}</p>')
+    return f'<section class="project-howto" aria-label="How to use">{"".join(blocks)}</section>'
+
+
 def generate_project_html(project_num, project_folder, title, desc, icon, media, next_project, prev_project, all_projects=None):
     # Read the template
     with PROJECT_TEMPLATE.open("r", encoding="utf-8") as f:
@@ -612,6 +673,9 @@ def generate_project_html(project_num, project_folder, title, desc, icon, media,
     html = html.replace("{{PROJECT_NUM}}", project_num)
     html = html.replace("{{TITLE}}", title)
     html = html.replace("{{DESC}}", desc.replace('\n', '<br />'))
+    project_path = safe_join(PROJECTS_DIR, project_folder)
+    html = html.replace("{{LINKS}}", links_html(project_path))
+    html = html.replace("{{HOWTO}}", howto_html(project_path))
     html = html.replace("{{TRAILER}}", trailer_html)
     html = html.replace("{{IMAGES}}", images_html)
     html = html.replace("{{NAV}}", nav_html)

@@ -1,0 +1,11 @@
+## Use
+Nothing to install: it runs in your browser.
+1. Drop images, a folder, a ZIP or a video into the page.
+2. Drag the frames into order and set how long each one shows.
+3. Optionally place the GIF into an A4, square or your own PNG/PDF layout, add text or images on top.
+4. Press Export. By default you get the best quality under 15 MB.
+
+## Good to know
+- Your files stay on your computer. Nothing is uploaded.
+- Boomerang plays the frames forward and back; onion skin shows the neighbouring frames to check the spacing.
+- Right-click Export for smaller files, each option with its size.
