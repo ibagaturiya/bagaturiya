@@ -571,7 +571,9 @@ def howto_html(folder):
                 while lines and not lines[0].startswith("## ") and not re.match(r'^(\d+\.|-)\s', lines[0]):
                     para.append(inline_text_html(lines.pop(0)))
                 blocks.append(f'<p>{"<br />".join(para)}</p>')
-    return f'<section class="project-howto" aria-label="How to use">{"".join(blocks)}</section>'
+    # the buttons again at the end, so nobody has to scroll back up
+    cta = links_html(folder).replace('class="project-links"', 'class="project-links project-links--end"', 1)
+    return f'<section class="project-howto" aria-label="How to use">{"".join(blocks)}{cta}</section>'
 
 
 def generate_project_html(project_num, project_folder, title, desc, icon, media, next_project, prev_project, all_projects=None):
@@ -675,7 +677,10 @@ def generate_project_html(project_num, project_folder, title, desc, icon, media,
     html = html.replace("{{DESC}}", desc.replace('\n', '<br />'))
     project_path = safe_join(PROJECTS_DIR, project_folder)
     html = html.replace("{{LINKS}}", links_html(project_path))
-    html = html.replace("{{HOWTO}}", howto_html(project_path))
+    howto = howto_html(project_path)
+    if howto:
+        html = html.replace('class="project-main"', 'class="project-main project-main--tool"', 1)
+    html = html.replace("{{HOWTO}}", howto)
     html = html.replace("{{TRAILER}}", trailer_html)
     html = html.replace("{{IMAGES}}", images_html)
     html = html.replace("{{NAV}}", nav_html)

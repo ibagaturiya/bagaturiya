@@ -107,58 +107,143 @@ a:focus-visible, button:focus-visible {
   text-shadow: 0 2px 18px rgba(0,0,0,.7);
 }
 
-/* Download / GitHub buttons under the description (links.txt) */
+/* Download / GitHub buttons (links.txt) */
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 26px;
+  gap: 10px;
+  margin-top: 28px;
   pointer-events: auto;
 }
 
 .project-link {
   display: inline-flex;
-  min-height: 44px;
+  min-width: 124px;
+  min-height: 46px;
   align-items: center;
-  padding: 12px 22px;
-  border: 1px solid rgba(255,255,255,.55);
-  border-radius: 999px;
-  background: rgba(10,10,10,.42);
+  justify-content: center;
+  padding: 0 22px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
   color: #fff;
-  font-weight: 600;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
   text-decoration: none;
   backdrop-filter: blur(12px);
-  transition: 180ms ease;
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
 }
 
-.project-link--main { border-color: #fff; background: #fff; color: #111; }
-.project-link:hover { border-color: var(--accent); transform: translateY(-2px); }
-.project-link--main:hover { background: var(--accent); color: #fff; }
+.project-link:hover { border-color: rgba(255,255,255,.6); transform: translateY(-2px); }
+.project-link--main { border-color: var(--accent); background: rgba(255,138,0,.2); }
+.project-link--main:hover { border-color: var(--accent); background: rgba(255,138,0,.38); }
 
-/* Install / use explanation (howto.txt) */
+/* same buttons at the end of the steps, on white */
+.project-links--end { margin-top: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
+.project-links--end .project-link { border-color: #d6d6d2; background: transparent; color: var(--ink); backdrop-filter: none; }
+.project-links--end .project-link:hover { border-color: #999; }
+.project-links--end .project-link--main { border-color: var(--accent); background: rgba(255,138,0,.12); color: #8a4700; }
+.project-links--end .project-link--main:hover { background: rgba(255,138,0,.24); }
+
+/* Install / use steps (howto.txt) */
 .project-howto {
   width: min(100%, 760px);
   margin: 0 auto;
-  font-size: .95rem;
+  font-size: .9rem;
   line-height: 1.7;
 }
 
 .project-howto h2 {
-  margin: 2.2em 0 .6em;
-  font-size: .72rem;
-  font-weight: 700;
-  letter-spacing: .12em;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 48px 0 18px;
   color: var(--muted);
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
 }
 
+.project-howto h2::after { flex: 1; height: 1px; background: var(--line); content: ""; }
 .project-howto h2:first-child { margin-top: 0; }
 .project-howto p { margin: 0 0 1em; }
-.project-howto ol, .project-howto ul { margin: 0 0 1em; padding-left: 1.4em; }
-.project-howto li { margin: 0 0 .4em; }
-.project-howto code { padding: 1px 5px; border-radius: 3px; background: var(--canvas); font: inherit; overflow-wrap: anywhere; }
+
+.project-howto ol {
+  margin: 0 0 1.2em;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.project-howto ol li {
+  position: relative;
+  margin: 0 0 14px;
+  padding-left: 46px;
+  counter-increment: step;
+}
+
+.project-howto ol li::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+  content: counter(step, decimal-leading-zero);
+}
+
+.project-howto ul { margin: 0 0 1.2em; padding: 0; list-style: none; }
+.project-howto ul li { position: relative; margin: 0 0 10px; padding-left: 46px; }
+.project-howto ul li::before {
+  position: absolute;
+  top: .72em;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  content: "";
+}
+
+.project-howto code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--canvas);
+  font: inherit;
+  font-size: .92em;
+  overflow-wrap: anywhere;
+}
+
 .project-howto a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 3px; }
 .project-howto a:hover { color: #a45400; }
+
+/* Tool pages: steps left, demo right and sticky */
+.project-main.project-main--tool {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: start;
+  gap: clamp(40px, 6vw, 96px);
+}
+
+.project-main.project-main--tool .project-howto { width: 100%; margin: 0; }
+.project-main.project-main--tool .project-right { position: sticky; top: 32px; }
+.project-main.project-main--tool .project-right:empty { display: none; }
+.project-main.project-main--tool:has(.project-right:empty) { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+.project-main.project-main--tool:has(.project-right:empty) .project-howto { max-width: 760px; }
+.project-main.project-main--tool .project-right img,
+.project-main.project-main--tool .project-right video {
+  width: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.1);
+}
+
+@media (max-width: 900px) {
+  .project-main.project-main--tool { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .project-main.project-main--tool .project-right { position: static; order: -1; }
+}
 
 .project-hero > a:not(.project-number-fixed) {
   position: relative;
